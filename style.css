@@ -9,9 +9,11 @@ body {
     font-family: Arial, sans-serif;
     background: #f2f3f5;
     color: #333;
+    width: 100%;
 }
 
 .container {
+    width: 100%;
     max-width: 1150px;
     margin: 30px auto;
     padding: 15px;
@@ -21,8 +23,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 20px;
-    gap: 10px;
 }
 
 .toolbar h2 {
@@ -49,6 +52,7 @@ button:hover {
     padding: 40px;
     border-radius: 8px;
     box-shadow: 0 3px 15px #00000010;
+    width: 100%;
 }
 
 .header {
@@ -73,10 +77,10 @@ button:hover {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-width: 0;
 }
 
 .header-text input:first-child {
-    display: block;
     width: 400px;
     max-width: 100%;
     font-size: 27px;
@@ -107,6 +111,7 @@ button:hover {
 
 .penerima {
     flex: 1;
+    min-width: 0;
 }
 
 .info-kanan {
@@ -129,6 +134,7 @@ label {
 input {
     font-family: Arial, sans-serif;
     font-size: 13px;
+    max-width: 100%;
 }
 
 .informasi input {
@@ -139,7 +145,9 @@ input {
 }
 
 .table-wrapper {
+    width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -153,6 +161,7 @@ th {
     color: white;
     padding: 12px 7px;
     font-size: 12px;
+    white-space: nowrap;
 }
 
 td {
@@ -189,6 +198,7 @@ td .harga-input {
     display: flex;
     align-items: center;
     width: 320px;
+    max-width: 100%;
     background: #fff3e8;
     border-right: 5px solid #ed812b;
     padding: 15px;
@@ -247,27 +257,17 @@ td .harga-input {
     padding: 5px;
 }
 
-/* Bagian terkunci terlihat seperti teks biasa */
 input[readonly] {
     cursor: default;
-    outline: none;
-    user-select: text;
 }
 
-/* Bagian yang masih bisa diedit */
 input:not([readonly]):focus {
     border-color: #ed812b;
     outline: none;
 }
 
-.pembayaran input:not([readonly]):hover,
-.footer input:not([readonly]):hover,
-.header input:not([readonly]):hover {
-    border-color: #ddd;
-}
-
 .footer {
-    margin-top: 50px;
+    margin-top: 40px;
     text-align: right;
 }
 
@@ -283,21 +283,79 @@ input:not([readonly]):focus {
     font-weight: bold;
 }
 
+.ttd-logo {
+    display: inline-block;
+    width: 160px;
+    height: 100px;
+    object-fit: contain;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
 .hapus {
     background: #ed812b;
     padding: 7px;
     font-size: 11px;
 }
 
-/* Tampilan HP */
-@media screen and (max-width: 700px) {
+/* TABLET */
+@media screen and (max-width: 768px) {
     .container {
-        margin: 10px auto;
-        padding: 8px;
+        margin: 15px auto;
+        padding: 10px;
     }
 
     .invoice {
-        padding: 20px 12px;
+        padding: 25px 18px;
+    }
+
+    .header-text input:first-child {
+        font-size: 22px;
+        width: 100%;
+    }
+
+    .informasi {
+        gap: 15px;
+    }
+
+    .info-kanan div {
+        width: 130px;
+    }
+
+    .logo-ska {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* HP */
+@media screen and (max-width: 480px) {
+    body {
+        background: white;
+    }
+
+    .container {
+        margin: 0 auto;
+        padding: 10px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar h2 {
+        font-size: 20px;
+    }
+
+    .toolbar button {
+        margin: 3px 0;
+    }
+
+    .invoice {
+        padding: 18px 12px;
+        border-radius: 5px;
+        box-shadow: none;
     }
 
     .header-left {
@@ -305,38 +363,99 @@ input:not([readonly]):focus {
     }
 
     .logo-ska {
-        width: 65px;
-        height: 65px;
+        width: 60px;
+        height: 60px;
+    }
+
+    .header-text {
+        flex: 1;
     }
 
     .header-text input:first-child {
+        font-size: 17px;
         width: 100%;
-        font-size: 18px;
+    }
+
+    .subtitle-input {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .line {
+        margin: 18px 0;
     }
 
     .informasi {
         flex-direction: column;
+        gap: 15px;
     }
 
     .info-kanan {
-        flex-wrap: wrap;
+        display: flex;
+        width: 100%;
+        gap: 10px;
     }
 
     .info-kanan div {
-        flex: 1;
-        min-width: 120px;
+        width: 50%;
+        min-width: 0;
+    }
+
+    .informasi input {
+        font-size: 12px;
+    }
+
+    .table-wrapper {
+        margin-top: 15px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        font-size: 11px;
+    }
+
+    .total-area {
+        justify-content: stretch;
     }
 
     .grand-total {
         width: 100%;
+        padding: 12px 8px;
     }
 
-    .toolbar {
-        flex-wrap: wrap;
+    .grand-total input:last-child {
+        font-size: 15px;
+    }
+
+    .pembayaran {
+        margin-top: 35px;
+        font-size: 12px;
+    }
+
+    .payment-title {
+        font-size: 17px;
+    }
+
+    .payment-input {
+        min-width: 0;
+        width: 60%;
+    }
+
+    .footer {
+        margin-top: 30px;
+    }
+
+    .ttd-logo {
+        width: 130px;
+        height: 85px;
     }
 }
 
-/* Tampilan cetak */
+/* CETAK / PDF */
 @media print {
     @page {
         size: A4 portrait;
@@ -350,6 +469,7 @@ input:not([readonly]):focus {
     .container {
         margin: 0;
         padding: 0;
+        max-width: none;
     }
 
     .toolbar,
@@ -361,6 +481,14 @@ input:not([readonly]):focus {
     .invoice {
         padding: 10px 0;
         box-shadow: none;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    table {
+        min-width: 0;
     }
 
     input {
@@ -385,7 +513,8 @@ input:not([readonly]):focus {
 
     .line,
     .grand-total,
-    .logo-ska {
+    .logo-ska,
+    .ttd-logo {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
@@ -393,12 +522,4 @@ input:not([readonly]):focus {
     tr {
         break-inside: avoid;
     }
-}
-.ttd-logo {
-    display: inline-block;
-    width: 160px;
-    height: 100px;
-    object-fit: contain;
-    margin-top: 10px;
-    margin-bottom: 5px;
 }
