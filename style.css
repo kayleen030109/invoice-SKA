@@ -1,4 +1,8 @@
 
+/* =========================
+   PENGATURAN DASAR
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -18,6 +22,10 @@ body {
     margin: 30px auto;
     padding: 15px;
 }
+
+/* =========================
+   TOOLBAR
+========================= */
 
 .toolbar {
     display: flex;
@@ -47,6 +55,10 @@ button:hover {
     background: #d96e1d;
 }
 
+/* =========================
+   KERTAS INVOICE
+========================= */
+
 .invoice {
     background: white;
     padding: 40px;
@@ -54,6 +66,10 @@ button:hover {
     box-shadow: 0 3px 15px #00000010;
     width: 100%;
 }
+
+/* =========================
+   HEADER DAN LOGO
+========================= */
 
 .header {
     display: flex;
@@ -102,6 +118,10 @@ button:hover {
     margin: 25px 0;
 }
 
+/* =========================
+   INFORMASI INVOICE
+========================= */
+
 .informasi {
     display: flex;
     justify-content: space-between;
@@ -143,6 +163,10 @@ input {
     border: 1px solid #ddd;
     border-radius: 4px;
 }
+
+/* =========================
+   TABEL BARANG
+========================= */
 
 .table-wrapper {
     width: 100%;
@@ -188,6 +212,10 @@ td .harga-input {
     text-align: right;
 }
 
+/* =========================
+   GRAND TOTAL
+========================= */
+
 .total-area {
     display: flex;
     justify-content: flex-end;
@@ -224,6 +252,10 @@ td .harga-input {
     font-size: 17px;
 }
 
+/* =========================
+   PEMBAYARAN
+========================= */
+
 .pembayaran {
     margin-top: 50px;
     line-height: 2;
@@ -257,14 +289,24 @@ td .harga-input {
     padding: 5px;
 }
 
+/* =========================
+   INPUT TERKUNCI
+========================= */
+
 input[readonly] {
     cursor: default;
+    outline: none;
+    user-select: text;
 }
 
 input:not([readonly]):focus {
     border-color: #ed812b;
     outline: none;
 }
+
+/* =========================
+   TANDA TANGAN
+========================= */
 
 .footer {
     margin-top: 40px;
@@ -292,14 +334,22 @@ input:not([readonly]):focus {
     margin-bottom: 5px;
 }
 
+/* =========================
+   TOMBOL HAPUS
+========================= */
+
 .hapus {
     background: #ed812b;
     padding: 7px;
     font-size: 11px;
 }
 
-/* TABLET */
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
 @media screen and (max-width: 768px) {
+
     .container {
         margin: 15px auto;
         padding: 10px;
@@ -328,8 +378,12 @@ input:not([readonly]):focus {
     }
 }
 
-/* HP */
+/* =========================
+   RESPONSIVE HP
+========================= */
+
 @media screen and (max-width: 480px) {
+
     body {
         background: white;
     }
@@ -455,21 +509,37 @@ input:not([readonly]):focus {
     }
 }
 
-/* CETAK / PDF */
+/* =========================
+   CETAK / SIMPAN PDF
+========================= */
+
 @media print {
+
     @page {
-        size: A4 portrait;
-        margin: 12mm;
+        size: A4 landscape;
+        margin: 8mm;
     }
 
+    html,
     body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
         background: white;
     }
 
     .container {
+        width: 100%;
+        max-width: none;
         margin: 0;
         padding: 0;
-        max-width: none;
+    }
+
+    .invoice {
+        width: 100%;
+        padding: 5px;
+        box-shadow: none;
+        border-radius: 0;
     }
 
     .toolbar,
@@ -478,20 +548,24 @@ input:not([readonly]):focus {
         display: none !important;
     }
 
-    .invoice {
-        padding: 10px 0;
-        box-shadow: none;
-    }
-
     .table-wrapper {
         overflow: visible;
     }
 
     table {
+        width: 100%;
         min-width: 0;
+        table-layout: fixed;
+    }
+
+    th,
+    td {
+        padding: 5px 3px;
+        font-size: 9px;
     }
 
     input {
+        font-size: 9px !important;
         border: none !important;
         outline: none !important;
         background: transparent !important;
@@ -502,6 +576,29 @@ input:not([readonly]):focus {
 
     input::placeholder {
         color: transparent;
+    }
+
+    .line {
+        margin: 12px 0;
+    }
+
+    .pembayaran {
+        margin-top: 20px;
+    }
+
+    .footer {
+        margin-top: 15px;
+    }
+
+    .ttd-logo {
+        width: 110px;
+        height: 65px;
+    }
+
+    .total-area,
+    .footer,
+    .pembayaran {
+        break-inside: avoid;
     }
 
     th {
