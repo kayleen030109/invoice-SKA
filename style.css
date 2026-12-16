@@ -1,4 +1,5 @@
 
+/* PENGATURAN DASAR */
 * {
     margin: 0;
     padding: 0;
@@ -17,6 +18,7 @@ body {
     padding: 15px;
 }
 
+/* TOOLBAR */
 .toolbar {
     display: flex;
     justify-content: space-between;
@@ -44,6 +46,7 @@ button:hover {
     background: #d96e1d;
 }
 
+/* INVOICE */
 .invoice {
     background: white;
     padding: 40px;
@@ -51,6 +54,7 @@ button:hover {
     box-shadow: 0 3px 15px #00000010;
 }
 
+/* HEADER */
 .header {
     display: flex;
     justify-content: space-between;
@@ -98,6 +102,7 @@ button:hover {
     margin: 25px 0;
 }
 
+/* INFORMASI PENERIMA */
 .informasi {
     display: flex;
     justify-content: space-between;
@@ -138,6 +143,7 @@ input {
     border-radius: 4px;
 }
 
+/* TABEL BARANG */
 .table-wrapper {
     overflow-x: auto;
 }
@@ -178,6 +184,7 @@ td .harga-input {
     text-align: right;
 }
 
+/* GRAND TOTAL */
 .total-area {
     display: flex;
     justify-content: flex-end;
@@ -213,6 +220,7 @@ td .harga-input {
     font-size: 17px;
 }
 
+/* PEMBAYARAN */
 .pembayaran {
     margin-top: 50px;
     line-height: 2;
@@ -234,6 +242,31 @@ td .harga-input {
     margin: 8px 0;
 }
 
+/* TITIK DUA SEJAJAR */
+.payment-row {
+    display: grid;
+    grid-template-columns: 100px 12px auto;
+    align-items: center;
+    column-gap: 5px;
+    line-height: 2;
+}
+
+.payment-row span {
+    font-size: 13px;
+    text-align: left;
+}
+
+.payment-row .payment-input {
+    width: 180px;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    padding: 0;
+    color: #333;
+}
+
 .payment-input {
     min-width: 200px;
 }
@@ -246,14 +279,14 @@ td .harga-input {
     padding: 5px;
 }
 
-/* Bagian terkunci terlihat seperti teks biasa */
+/* INPUT TERKUNCI */
 input[readonly] {
     cursor: default;
     outline: none;
     user-select: text;
 }
 
-/* Bagian yang masih bisa diedit */
+/* INPUT YANG BISA DIEDIT */
 input:not([readonly]):focus {
     border-color: #ed812b;
     outline: none;
@@ -267,42 +300,50 @@ input:not([readonly]):focus {
 
 /* TANDA TANGAN */
 .footer {
-    width: 250px;
+    width: 320px;
     margin-top: 50px;
     margin-left: auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-end;
+    text-align: right;
 }
 
 .footer input {
     display: block;
     width: 100%;
-    text-align: center;
+    text-align: right;
     font-size: 13px;
+    padding: 5px;
+}
+
+.footer input:first-child {
+    text-align: right;
 }
 
 .footer input:last-child {
     color: #ed812b;
     font-weight: bold;
+    text-align: right;
 }
 
 .ttd-logo {
     display: block;
-    width: 250px;
-    height: 160px;
+    width: 320px;
+    height: 210px;
     object-fit: contain;
+    object-position: right center;
     margin: 0;
 }
 
+/* TOMBOL HAPUS */
 .hapus {
     background: #ed812b;
     padding: 7px;
     font-size: 11px;
 }
 
-/* Tampilan HP */
+/* TAMPILAN HP */
 @media screen and (max-width: 700px) {
     .container {
         margin: 10px auto;
@@ -349,16 +390,16 @@ input:not([readonly]):focus {
     }
 
     .footer {
-        width: 220px;
+        width: 270px;
     }
 
     .ttd-logo {
-        width: 220px;
-        height: 140px;
+        width: 270px;
+        height: 180px;
     }
 }
 
-/* Tampilan cetak */
+/* CETAK A4 */
 @media print {
     @page {
         size: A4 portrait;
@@ -417,12 +458,12 @@ input:not([readonly]):focus {
     }
 
     .footer {
-        width: 250px;
+        width: 320px;
         break-inside: avoid;
     }
 
     .ttd-logo {
-        width: 250px;
-        height: 160px;
+        width: 320px;
+        height: 210px;
     }
 }
