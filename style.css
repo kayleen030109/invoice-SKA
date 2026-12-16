@@ -469,3 +469,6 @@ input:not([readonly]):focus {
         height: 175px;
     }
 }
+.footer input:last-child {
+    color: #000000;
+}
