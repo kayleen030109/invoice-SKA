@@ -4,126 +4,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice - Surya Karya Agung</title>
+
+    <title>Invoice SKA</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<div class="invoice">
+<div class="container">
 
-    <!-- HEADER -->
-    <header class="header">
-        <img src="logo.png" alt="Logo SKA" class="logo">
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <h2>INVOICE SKA</h2>
 
-        <div class="company">
-            <h1 contenteditable="true">SURYA KARYA AGUNG</h1>
-            <p contenteditable="true">INVOICE</p>
+        <div>
+            <button onclick="tambahBaris()">+ Tambah Barang</button>
+            <button onclick="window.print()">Cetak / PDF</button>
         </div>
-    </header>
-
-    <!-- INFORMASI INVOICE -->
-    <section class="invoice-info">
-        <div class="info-left">
-            <label>Nama Penerima</label>
-            <input type="text" placeholder="Masukkan nama penerima">
-
-            <label>No. Faktur</label>
-            <input type="text" placeholder="Masukkan nomor faktur">
-        </div>
-
-        <div class="info-right">
-            <label>Tanggal</label>
-            <input type="date">
-        </div>
-    </section>
-
-    <!-- TABEL BARANG -->
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama Barang</th>
-                    <th>Spesifikasi</th>
-                    <th>Qty</th>
-                    <th>Harga Satuan</th>
-                    <th>Total</th>
-                    <th class="no-print">Aksi</th>
-                </tr>
-            </thead>
-
-            <tbody id="tabelBarang"></tbody>
-        </table>
     </div>
 
-    <div class="table-actions no-print">
-        <button type="button" onclick="tambahBaris()">
-            + Tambah Barang
-        </button>
-    </div>
+    <!-- KERTAS INVOICE -->
+    <div class="invoice">
 
-    <!-- PEMBAYARAN DAN TOTAL -->
-    <section class="bottom-section">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-left">
 
-        <div class="payment">
-            <h3>Pembayaran</h3>
+                <img src="logo.png"
+                     alt="Logo SKA"
+                     class="logo-ska">
+
+                <div class="header-text">
+                    <input type="text"
+                           value="SURYA KARYA AGUNG"
+                           readonly>
+
+                    <input class="subtitle-input"
+                           value="INVOICE"
+                           readonly>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="line"></div>
+
+        <!-- INFORMASI INVOICE -->
+        <div class="informasi">
+
+            <div class="penerima">
+                <label>Nama Penerima</label>
+                <input type="text" placeholder="Nama penerima">
+            </div>
+
+            <div class="info-kanan">
+
+                <div>
+                    <label>No. Faktur</label>
+                    <input type="text" id="noFaktur">
+                </div>
+
+                <div>
+                    <label>Tanggal</label>
+                    <input type="date" id="tanggal">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TABEL BARANG -->
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Barang</th>
+                        <th>Qty</th>
+                        <th>Harga Satuan</th>
+                        <th>Total</th>
+                        <th class="aksi">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelBarang"></tbody>
+            </table>
+
+        </div>
+
+        <!-- GRAND TOTAL -->
+        <div class="total-area">
+
+            <div class="grand-total">
+
+                <input type="text"
+                       value="GRAND TOTAL"
+                       readonly>
+
+                <input type="text"
+                       id="grandTotal"
+                       value="Rp 0"
+                       readonly>
+
+            </div>
+
+        </div>
+
+        <!-- PEMBAYARAN -->
+        <div class="pembayaran">
+
+            <input class="payment-title"
+                   value="Pembayaran"
+                   readonly>
+
+            <input class="transfer-input"
+                   value="Transfer ke bank :"
+                   readonly>
 
             <div class="payment-row">
                 <span>Bank</span>
                 <span>:</span>
-                <input type="text" value="BCA">
+                <input class="payment-input" value="BCA">
             </div>
 
             <div class="payment-row">
                 <span>No. Rekening</span>
                 <span>:</span>
-                <input type="text" value="7580570814">
+                <input class="payment-input" value="7580570814">
             </div>
 
             <div class="payment-row">
                 <span>Atas Nama</span>
                 <span>:</span>
-                <input type="text" value="CIT SIUNG">
+                <input class="payment-input" value="CIT SIUNG">
             </div>
+
         </div>
 
-        <div class="grand-total">
-            <span>TOTAL HARGA</span>
-            <strong id="grandTotal">Rp0</strong>
+        <!-- TANDA TANGAN -->
+        <div class="footer">
+
+            <div class="footer-atas">
+
+                <input class="footer-hormat"
+                       value="Hormat Kami,"
+                       readonly>
+
+                <img src="logo2.jpeg"
+                     alt="Tanda Tangan SKA"
+                     class="ttd-logo">
+
+            </div>
+
+            <input class="footer-nama"
+                   value="SURYA KARYA AGUNG"
+                   readonly>
+
         </div>
 
-    </section>
-
-    <!-- TANDA TANGAN -->
-    <footer class="footer">
-        <input
-            type="text"
-            class="footer-hormat"
-            value="Hormat Kami,"
-        >
-
-        <img
-            src="logo2.jpeg"
-            alt="Tanda Tangan SKA"
-            class="ttd-logo"
-        >
-
-        <input
-            type="text"
-            class="footer-nama"
-            value="SURYA KARYA AGUNG"
-        >
-    </footer>
-
-    <!-- TOMBOL CETAK -->
-    <div class="print-actions no-print">
-        <button type="button" onclick="window.print()">
-            Cetak Invoice
-        </button>
     </div>
-
 </div>
 
-<script src="script.js"></script>
 </body>
 </html>
