@@ -330,29 +330,49 @@ input:not([readonly]):focus {
 
 .footer {
     margin-top: 40px;
-    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
-.footer input {
-    display: block;
-    width: 100%;
-    text-align: right;
+/* HORMAT KAMI DAN LOGO SEJAJAR */
+
+.footer-atas {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.footer-atas .footer-hormat {
+    width: auto;
     font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+    border: none;
+    background: transparent;
 }
 
-.footer input:last-child {
-    color: #333;
-    font-weight: bold;
-}
+/* LOGO TANDA TANGAN */
 
-.ttd-logo {
-    display: inline-block;
-    width: 250px;
-    height: 160px;
-    max-width: 100%;
+.footer .ttd-logo {
+    display: block;
+    width: 220px;
+    height: 140px;
     object-fit: contain;
-    margin-top: 10px;
-    margin-bottom: 5px;
+    margin: 0;
+}
+
+/* NAMA PERUSAHAAN DI BAWAH LOGO */
+
+.footer .footer-nama {
+    width: 220px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    background: transparent;
+    margin-top: -25px;
 }
 
 /* =========================
@@ -523,13 +543,29 @@ input:not([readonly]):focus {
         font-size: 12px;
     }
 
+    /* TANDA TANGAN HP */
+
     .footer {
         margin-top: 30px;
     }
 
+    .footer-atas {
+        gap: 8px;
+    }
+
+    .footer-atas .footer-hormat {
+        font-size: 11px;
+    }
+
     .footer .ttd-logo {
-        width: 200px;
-        height: 130px;
+        width: 170px;
+        height: 110px;
+    }
+
+    .footer .footer-nama {
+        width: 170px;
+        font-size: 11px;
+        margin-top: -20px;
     }
 }
 
@@ -620,9 +656,23 @@ input:not([readonly]):focus {
         margin-top: 15px;
     }
 
+    .footer-atas {
+        gap: 15px;
+    }
+
+    .footer-atas .footer-hormat {
+        font-size: 9px !important;
+    }
+
     .footer .ttd-logo {
-        width: 220px;
-        height: 140px;
+        width: 200px;
+        height: 125px;
+    }
+
+    .footer .footer-nama {
+        width: 200px;
+        font-size: 9px !important;
+        margin-top: -25px;
     }
 
     .total-area,
