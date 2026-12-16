@@ -277,8 +277,28 @@ td .harga-input {
     margin: 8px 0;
 }
 
-.payment-input {
-    min-width: 200px;
+/* TITIK DUA SEJAJAR */
+
+.pembayaran .payment-row {
+    display: grid;
+    grid-template-columns: 120px 15px 220px;
+    align-items: center;
+    width: 100%;
+    line-height: 2;
+}
+
+.pembayaran .payment-row span:nth-child(2) {
+    text-align: center;
+}
+
+.pembayaran .payment-row .payment-input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 5px;
 }
 
 .pembayaran input,
@@ -321,14 +341,15 @@ input:not([readonly]):focus {
 }
 
 .footer input:last-child {
-    color: #black;
+    color: #333;
     font-weight: bold;
 }
 
 .ttd-logo {
     display: inline-block;
-    width: 220px;
-    height: 140px;
+    width: 250px;
+    height: 160px;
+    max-width: 100%;
     object-fit: contain;
     margin-top: 10px;
     margin-bottom: 5px;
@@ -494,18 +515,21 @@ input:not([readonly]):focus {
         font-size: 17px;
     }
 
-    .payment-input {
-        min-width: 0;
-        width: 60%;
+    .pembayaran .payment-row {
+        grid-template-columns: 105px 15px minmax(0, 1fr);
+    }
+
+    .pembayaran .payment-row .payment-input {
+        font-size: 12px;
     }
 
     .footer {
         margin-top: 30px;
     }
 
-    .ttd-logo {
-        width: 130px;
-        height: 85px;
+    .footer .ttd-logo {
+        width: 200px;
+        height: 130px;
     }
 }
 
@@ -588,13 +612,17 @@ input:not([readonly]):focus {
         margin-top: 20px;
     }
 
+    .pembayaran .payment-row {
+        grid-template-columns: 120px 15px 220px;
+    }
+
     .footer {
         margin-top: 15px;
     }
 
-    .ttd-logo {
-        width: 110px;
-        height: 65px;
+    .footer .ttd-logo {
+        width: 220px;
+        height: 140px;
     }
 
     .total-area,
