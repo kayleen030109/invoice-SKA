@@ -1,117 +1,99 @@
 
-function tanggalHariIni() {
-    const now = new Date();
-
-    const tahun = now.getFullYear();
-    const bulan = String(now.getMonth() + 1).padStart(2, "0");
-    const hari = String(now.getDate()).padStart(2, "0");
-
-    return `${tahun}-${bulan}-${hari}`;
-}
-
-function buatNomorFaktur() {
-    const tanggal = tanggalHariIni().replaceAll("-", "");
-    const key = "invoice_" + tanggal;
-
-    let nomor = Number(localStorage.getItem(key) || 0) + 1;
-
-    localStorage.setItem(key, nomor);
-
-    return `INV-${tanggal}-${String(nomor).padStart(3, "0")}`;
-}
-
+// FORMAT RUPIAH
 function formatRupiah(angka) {
-    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(angka);
 }
 
+// TAMBAH BARANG
 function tambahBaris() {
     const tabel = document.getElementById("tabelBarang");
-    const baris = tabel.insertRow();
+
+    const baris = document.createElement("tr");
 
     baris.innerHTML = `
-        <td class="nomor"></td>
+        <td></td>
 
         <td>
-            <input type="text" class="nama-input"
-                placeholder="Nama barang">
+            <input type="text" placeholder="Nama barang">
         </td>
 
         <td>
-            <input type="number" class="qty-input"
-                value="1" min="0" step="any">
+            <input type="text" placeholder="Spesifikasi">
         </td>
 
         <td>
-            <input type="number" class="harga-input"
-                placeholder="0" min="0" step="any">
+            <input
+                type="number"
+                min="0"
+                value="1"
+                oninput="hitungTotal()"
+            >
         </td>
 
-        <td class="total-item">Rp 0</td>
+        <td>
+            <input
+                type="number"
+                min="0"
+                placeholder="Harga"
+                oninput="hitungTotal()"
+            >
+        </td>
 
-        <td class="aksi">
-            <button class="hapus"
-                onclick="hapusBaris(this)">Hapus</button>
+        <td class="total-item">Rp0</td>
+
+        <td class="no-print">
+            <button
+                type="button"
+                onclick="hapusBaris(this)"
+            >
+                Hapus
+            </button>
         </td>
     `;
 
-    baris.querySelectorAll(".qty-input, .harga-input")
-        .forEach(input => {
-            input.addEventListener("input", hitungTotal);
-        });
+    tabel.appendChild(baris);
 
-    perbaruiNomor();
     hitungTotal();
 }
 
+// HAPUS BARANG
 function hapusBaris(tombol) {
     tombol.closest("tr").remove();
-    perbaruiNomor();
+
     hitungTotal();
 }
 
-function perbaruiNomor() {
-    const baris = document.querySelectorAll("#tabelBarang tr");
-
-    baris.forEach((row, index) => {
-        row.querySelector(".nomor").textContent = index + 1;
-    });
-}
-
+// HITUNG TOTAL
 function hitungTotal() {
-    const baris = document.querySelectorAll("#tabelBarang tr");
+    const tabel = document.getElementById("tabelBarang");
+    const baris = tabel.querySelectorAll("tr");
+
     let grandTotal = 0;
 
-    baris.forEach(row => {
-        const qty = Number(
-            row.querySelector(".qty-input").value
-        ) || 0;
+    baris.forEach((row, index) => {
+        const input = row.querySelectorAll("input");
 
-        const harga = Number(
-            row.querySelector(".harga-input").value
-        ) || 0;
+        const qty = Number(input[2]?.value) || 0;
+        const harga = Number(input[3]?.value) || 0;
 
         const total = qty * harga;
 
+        grandTotal += total;
+
+        row.cells[0].textContent = index + 1;
         row.querySelector(".total-item").textContent =
             formatRupiah(total);
-
-        grandTotal += total;
     });
 
-    const totalInput = document.getElementById("grandTotal");
-    totalInput.value = formatRupiah(grandTotal);
+    document.getElementById("grandTotal").textContent =
+        formatRupiah(grandTotal);
 }
 
-document.addEventListener("DOMContentLoaded", function() {
-    document.getElementById("tanggal").value = tanggalHariIni();
-
-    document.getElementById("noFaktur").value =
-        buatNomorFaktur();
-
-    document.querySelectorAll(".qty-input, .harga-input")
-        .forEach(input => {
-            input.addEventListener("input", hitungTotal);
-        });
-
+// BUAT SATU BARIS AWAL SAAT WEBSITE DIBUKA
+document.addEventListener("DOMContentLoaded", function () {
     tambahBaris();
 });
