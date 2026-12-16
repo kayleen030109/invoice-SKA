@@ -327,8 +327,8 @@ input:not([readonly]):focus {
 
 .ttd-logo {
     display: inline-block;
-    width: 160px;
-    height: 100px;
+    width: 220px;
+    height: 140px;
     object-fit: contain;
     margin-top: 10px;
     margin-bottom: 5px;
