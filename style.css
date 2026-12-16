@@ -323,7 +323,7 @@ input:not([readonly]):focus {
 }
 
 .footer input:last-child {
-    color: #black;
+    color: #000000;
     font-weight: bold;
     text-align: right;
     margin-top: -12px;
