@@ -4,31 +4,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Invoice SKA</title>
+
     <link rel="stylesheet" href="style.css">
+
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <div class="container">
 
+    <!-- TOOLBAR -->
     <div class="toolbar">
+
         <h2>INVOICE SKA</h2>
+
         <div>
-            <button onclick="tambahBaris()">+ Tambah Barang</button>
-            <button onclick="window.print()">Cetak / PDF</button>
+            <button onclick="tambahBaris()">
+                + Tambah Barang
+            </button>
+
+            <button onclick="window.print()">
+                Cetak / PDF
+            </button>
         </div>
+
     </div>
 
+
+    <!-- INVOICE -->
     <div class="invoice">
 
+        <!-- HEADER -->
         <div class="header">
+
             <div class="header-left">
+
                 <img src="logo.png"
                      alt="Logo SKA"
                      class="logo-ska">
 
                 <div class="header-text">
+
                     <input type="text"
                            value="SURYA KARYA AGUNG"
                            readonly>
@@ -36,50 +55,96 @@
                     <input class="subtitle-input"
                            value="INVOICE"
                            readonly>
+
                 </div>
+
             </div>
+
         </div>
+
 
         <div class="line"></div>
 
+
+        <!-- INFORMASI INVOICE -->
         <div class="informasi">
+
             <div class="penerima">
+
                 <label>Nama Penerima</label>
-                <input type="text" placeholder="Nama penerima">
+
+                <input type="text"
+                       placeholder="Nama penerima">
+
             </div>
+
 
             <div class="info-kanan">
-                <div>
-                    <label>No. Faktur</label>
-                    <input type="text" id="noFaktur">
-                </div>
 
                 <div>
-                    <label>Tanggal</label>
-                    <input type="date" id="tanggal">
+
+                    <label>No. Faktur</label>
+
+                    <input type="text"
+                           id="noFaktur">
+
                 </div>
+
+
+                <div>
+
+                    <label>Tanggal</label>
+
+                    <input type="date"
+                           id="tanggal">
+
+                </div>
+
             </div>
+
         </div>
 
+
+        <!-- TABEL BARANG -->
         <div class="table-wrapper">
+
             <table>
+
                 <thead>
+
                     <tr>
+
                         <th>No.</th>
+
                         <th>Nama Barang</th>
+
                         <th>Qty</th>
+
                         <th>Harga Satuan</th>
+
                         <th>Total</th>
+
                         <th class="aksi">Aksi</th>
+
                     </tr>
+
                 </thead>
 
-                <tbody id="tabelBarang"></tbody>
+
+                <tbody id="tabelBarang">
+
+                </tbody>
+
             </table>
+
         </div>
 
+
+        <!-- GRAND TOTAL -->
         <div class="total-area">
+
             <div class="grand-total">
+
                 <input type="text"
                        value="GRAND TOTAL"
                        readonly>
@@ -88,52 +153,81 @@
                        id="grandTotal"
                        value="Rp 0"
                        readonly>
+
             </div>
+
         </div>
 
 
+        <!-- PEMBAYARAN -->
+        <div class="pembayaran">
+
+            <input class="payment-title"
+                   value="Pembayaran"
+                   readonly>
 
 
-<div class="pembayaran">
-    <input class="payment-title"
-           value="Pembayaran"
-           readonly>
-
-    <input class="transfer-input"
-           value="Transfer ke bank :"
-           readonly>
-
-    <div class="payment-row">
-        <span>Bank</span>
-        <span>:</span>
-        <input class="payment-input" value="BCA">
-    </div>
-
-    <div class="payment-row">
-        <span>No. Rekening</span>
-        <span>:</span>
-        <input class="payment-input" value="7580570814">
-    </div>
-
-    <div class="payment-row">
-        <span>Atas Nama</span>
-        <span>:</span>
-        <input class="payment-input" value="CIT SIUNG">
-    </div>
-</div>
-
-</div>
+            <input class="transfer-input"
+                   value="Transfer ke bank :"
+                   readonly>
 
 
+            <div class="payment-row">
+
+                <span>Bank</span>
+
+                <span>:</span>
+
+                <input class="payment-input"
+                       value="BCA">
+
+            </div>
+
+
+            <div class="payment-row">
+
+                <span>No. Rekening</span>
+
+                <span>:</span>
+
+                <input class="payment-input"
+                       value="7580570814">
+
+            </div>
+
+
+            <div class="payment-row">
+
+                <span>Atas Nama</span>
+
+                <span>:</span>
+
+                <input class="payment-input"
+                       value="CIT SIUNG">
+
+            </div>
+
+        </div>
+
+
+        <!-- TANDA TANGAN -->
         <div class="footer">
-    <input value="Hormat Kami," readonly>
 
-    <img src="logo2.jpeg" alt="Tanda Tangan SKA" class="ttd-logo">
+            <input value="Hormat Kami,"
+                   readonly>
 
-    <input value="SURYA KARYA AGUNG">
-</div>
+            <img src="logo2.jpeg"
+                 alt="Tanda Tangan SKA"
+                 class="ttd-logo">
+
+            <input value="SURYA KARYA AGUNG"
+                   readonly>
+
+        </div>
+
 
     </div>
+
 </div>
 
 </body>
