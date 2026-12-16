@@ -1,4 +1,8 @@
 
+/* =========================
+   PENGATURAN DASAR
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,347 +11,601 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f1f1f1;
+    background: #f2f3f5;
     color: #333;
-    padding: 25px;
+    width: 100%;
 }
+
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.toolbar h2 {
+    color: #ed812b;
+}
+
+button {
+    background: #ed812b;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #d96e1d;
+}
+
+/* =========================
+   KERTAS INVOICE
+========================= */
 
 .invoice {
-    width: 100%;
-    max-width: 1000px;
-    min-height: 1120px;
-    margin: auto;
-    padding: 45px;
     background: white;
-    border-top: 8px solid #ed812b;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 3px 15px #00000010;
+    width: 100%;
 }
 
-/* HEADER */
+/* =========================
+   HEADER DAN LOGO
+========================= */
 
 .header {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    border-bottom: 2px solid #ed812b;
-    padding-bottom: 20px;
 }
 
-.logo {
-    width: 100px;
-    height: 100px;
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo-ska {
+    width: 90px;
+    height: 90px;
     object-fit: contain;
 }
 
-.company h1 {
-    color: #ed812b;
-    font-size: 25px;
-    letter-spacing: 1px;
-}
-
-.company p {
-    margin-top: 8px;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-/* INFORMASI INVOICE */
-
-.invoice-info {
-    display: flex;
-    justify-content: space-between;
-    gap: 30px;
-    margin: 30px 0;
-}
-
-.info-left,
-.info-right {
+.header-text {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
+    min-width: 0;
 }
 
-.info-left {
-    width: 55%;
+.header-text input:first-child {
+    width: 400px;
+    max-width: 100%;
+    font-size: 27px;
+    font-weight: bold;
+    color: #ed812b;
 }
 
-.info-right {
-    width: 35%;
+.subtitle-input {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    width: 200px;
+}
+
+.line {
+    height: 4px;
+    background: #ed812b;
+    margin: 25px 0;
+}
+
+/* =========================
+   INFORMASI INVOICE
+========================= */
+
+.informasi {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.penerima {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-kanan {
+    display: flex;
+    gap: 15px;
+}
+
+.info-kanan div {
+    width: 160px;
 }
 
 label {
-    font-size: 13px;
+    display: block;
+    color: #777;
+    font-size: 12px;
     font-weight: bold;
+    margin-bottom: 7px;
 }
 
-.invoice-info input {
+input {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    max-width: 100%;
+}
+
+.informasi input {
     width: 100%;
     padding: 9px;
-    border: 1px solid #ccc;
+    border: 1px solid #ddd;
     border-radius: 4px;
-    font-size: 13px;
 }
 
-/* TABEL */
+/* =========================
+   TABEL BARANG
+========================= */
 
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
-}
-
-thead {
-    background: #ed812b;
-    color: white;
-}
-
-th,
-td {
-    border: 1px solid #ddd;
-    padding: 10px 6px;
-    text-align: center;
+    min-width: 700px;
 }
 
 th {
+    background: #ed812b;
+    color: white;
+    padding: 12px 7px;
     font-size: 12px;
+    white-space: nowrap;
+}
+
+td {
+    border-bottom: 1px solid #ddd;
+    padding: 7px 4px;
+    text-align: center;
 }
 
 td input {
     width: 100%;
-    min-width: 55px;
-    padding: 7px 4px;
-    border: 1px solid #ddd;
+    min-width: 0;
+    padding: 8px 4px;
+    border: 1px solid #eee;
     border-radius: 3px;
-    font-size: 12px;
+    text-align: center;
 }
 
-td input[type="text"] {
-    min-width: 100px;
+td .nama-input,
+td .spesifikasi-input {
+    text-align: left;
 }
 
-td button {
-    padding: 6px 9px;
-    border: none;
-    border-radius: 4px;
-    background: #d9534f;
-    color: white;
-    cursor: pointer;
-}
-
-/* TOMBOL TAMBAH */
-
-.table-actions {
-    margin-top: 12px;
-}
-
-.table-actions button,
-.print-actions button {
-    padding: 10px 18px;
-    background: #ed812b;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-/* PEMBAYARAN DAN TOTAL */
-
-.bottom-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
-    margin-top: 35px;
-}
-
-.payment {
-    width: 55%;
-}
-
-.payment h3 {
-    color: #ed812b;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-.payment-row {
-    display: grid;
-    grid-template-columns: 100px 12px minmax(0, 1fr);
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 9px;
-    font-size: 13px;
-}
-
-.payment-row input {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-size: 13px;
-    outline: none;
-}
-
-.grand-total {
-    width: 40%;
-    padding: 15px;
-    background: #fff3e8;
-    border-right: 5px solid #ed812b;
+td .harga-input {
     text-align: right;
 }
 
-.grand-total span {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
+/* =========================
+   GRAND TOTAL
+========================= */
 
-.grand-total strong {
-    color: #ed812b;
-    font-size: 21px;
-}
-
-/* TANDA TANGAN */
-
-.footer {
-    width: 220px;
-    margin-top: 45px;
-    margin-left: auto;
+.total-area {
     display: flex;
-    flex-direction: column;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.grand-total {
+    display: flex;
     align-items: center;
+    width: 320px;
+    max-width: 100%;
+    background: #fff3e8;
+    border-right: 5px solid #ed812b;
+    padding: 15px;
+    gap: 8px;
+}
+
+.grand-total input {
+    border: 1px solid #ddd;
+    background: transparent;
+    font-weight: bold;
+    padding: 7px;
+    min-width: 0;
+}
+
+.grand-total input:first-child {
+    width: 42%;
+}
+
+.grand-total input:last-child {
+    width: 58%;
+    color: #ed812b;
+    text-align: right;
+    font-size: 17px;
+}
+
+/* =========================
+   PEMBAYARAN
+========================= */
+
+.pembayaran {
+    margin-top: 50px;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.payment-title {
+    display: block;
+    color: #ed812b;
+    font-size: 18px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.transfer-input {
+    display: block;
+    width: 100%;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* TITIK DUA SEJAJAR */
+
+.pembayaran .payment-row {
+    display: grid;
+    grid-template-columns: 120px 15px 220px;
+    align-items: center;
+    width: 100%;
+    line-height: 2;
+}
+
+.pembayaran .payment-row span:nth-child(2) {
     text-align: center;
 }
 
-.footer-hormat,
-.footer-nama {
+.pembayaran .payment-row .payment-input {
     width: 100%;
-    padding: 5px;
+    min-width: 0;
     border: none;
     background: transparent;
-    text-align: center;
     font-family: Arial, sans-serif;
     font-size: 13px;
+    padding: 5px;
 }
 
-.ttd-logo {
-    display: inline-block;
+.pembayaran input,
+.footer input,
+.header input {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 5px;
+}
+
+/* =========================
+   INPUT TERKUNCI
+========================= */
+
+input[readonly] {
+    cursor: default;
+    outline: none;
+    user-select: text;
+}
+
+input:not([readonly]):focus {
+    border-color: #ed812b;
+    outline: none;
+}
+
+/* =========================
+   TANDA TANGAN
+========================= */
+
+.footer {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* HORMAT KAMI DAN LOGO SEJAJAR */
+
+.footer-atas {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.footer-atas .footer-hormat {
+    width: auto;
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+}
+
+/* LOGO TANDA TANGAN */
+
+.footer .ttd-logo {
+    display: block;
     width: 220px;
     height: 140px;
     object-fit: contain;
-    margin-top: 10px;
-    margin-bottom: 5px;
+    margin: 0;
 }
 
-.footer-nama {
-    font-weight: bold;
-    margin-top: -5px;
-}
+/* NAMA PERUSAHAAN DI BAWAH LOGO */
 
-/* TOMBOL CETAK */
-
-.print-actions {
-    margin-top: 35px;
+.footer .footer-nama {
+    width: 220px;
     text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    background: transparent;
+    margin-top: -25px;
 }
 
-/* RESPONSIVE HP */
+/* =========================
+   TOMBOL HAPUS
+========================= */
 
-@media screen and (max-width: 600px) {
+.hapus {
+    background: #ed812b;
+    padding: 7px;
+    font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        margin: 15px auto;
+        padding: 10px;
+    }
+
+    .invoice {
+        padding: 25px 18px;
+    }
+
+    .header-text input:first-child {
+        font-size: 22px;
+        width: 100%;
+    }
+
+    .informasi {
+        gap: 15px;
+    }
+
+    .info-kanan div {
+        width: 130px;
+    }
+
+    .logo-ska {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media screen and (max-width: 480px) {
+
     body {
-        padding: 8px;
+        background: white;
+    }
+
+    .container {
+        margin: 0 auto;
+        padding: 10px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar h2 {
+        font-size: 20px;
+    }
+
+    .toolbar button {
+        margin: 3px 0;
     }
 
     .invoice {
         padding: 18px 12px;
-        min-height: auto;
+        border-radius: 5px;
+        box-shadow: none;
     }
 
-    .header {
+    .header-left {
         gap: 10px;
     }
 
-    .logo {
-        width: 65px;
-        height: 65px;
+    .logo-ska {
+        width: 60px;
+        height: 60px;
     }
 
-    .company h1 {
-        font-size: 16px;
+    .header-text {
+        flex: 1;
     }
 
-    .company p {
-        font-size: 15px;
-    }
-
-    .invoice-info {
-        gap: 12px;
-    }
-
-    .info-left {
-        width: 60%;
-    }
-
-    .info-right {
-        width: 40%;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 750px;
-    }
-
-    .bottom-section {
-        flex-direction: column;
-    }
-
-    .payment,
-    .grand-total {
+    .header-text input:first-child {
+        font-size: 17px;
         width: 100%;
     }
 
-    .footer {
-        width: 180px;
+    .subtitle-input {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .line {
+        margin: 18px 0;
+    }
+
+    .informasi {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .info-kanan {
+        display: flex;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .info-kanan div {
+        width: 50%;
+        min-width: 0;
+    }
+
+    .informasi input {
+        font-size: 12px;
+    }
+
+    .table-wrapper {
+        margin-top: 15px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        font-size: 11px;
+    }
+
+    .total-area {
+        justify-content: stretch;
+    }
+
+    .grand-total {
+        width: 100%;
+        padding: 12px 8px;
+    }
+
+    .grand-total input:last-child {
+        font-size: 15px;
+    }
+
+    .pembayaran {
         margin-top: 35px;
+        font-size: 12px;
     }
 
-    .ttd-logo {
-        height: 100px;
+    .payment-title {
+        font-size: 17px;
+    }
+
+    .pembayaran .payment-row {
+        grid-template-columns: 105px 15px minmax(0, 1fr);
+    }
+
+    .pembayaran .payment-row .payment-input {
+        font-size: 12px;
+    }
+
+    /* TANDA TANGAN HP */
+
+    .footer {
+        margin-top: 30px;
+    }
+
+    .footer-atas {
+        gap: 8px;
+    }
+
+    .footer-atas .footer-hormat {
+        font-size: 11px;
+    }
+
+    .footer .ttd-logo {
+        width: 170px;
+        height: 110px;
+    }
+
+    .footer .footer-nama {
+        width: 170px;
+        font-size: 11px;
+        margin-top: -20px;
     }
 }
 
-/* CETAK A4 */
-
-@page {
-    size: A4 portrait;
-    margin: 12mm;
-}
+/* =========================
+   CETAK / SIMPAN PDF - A4
+========================= */
 
 @media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    html,
     body {
+        width: 100%;
+        margin: 0;
         padding: 0;
         background: white;
     }
 
-    .invoice {
+    .container {
         width: 100%;
         max-width: none;
-        min-height: auto;
-        padding: 0;
-        border-top: none;
         margin: 0;
+        padding: 0;
     }
 
-    .no-print {
+    .invoice {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .toolbar,
+    .aksi,
+    .hapus {
         display: none !important;
     }
 
@@ -358,30 +616,84 @@ td button {
     table {
         width: 100%;
         min-width: 0;
-        font-size: 10px;
+        table-layout: fixed;
+        border-collapse: collapse;
     }
 
     th,
     td {
-        padding: 7px 4px;
+        padding: 5px 3px;
+        font-size: 9px;
     }
 
-    td input,
-    .invoice-info input {
-        border: none;
-        background: transparent;
-        padding: 3px;
-        font-size: 10px;
+    input {
+        font-size: 9px !important;
+        border: none !important;
+        outline: none !important;
+        background: transparent !important;
+        color: black;
         appearance: none;
+        -webkit-appearance: none;
     }
 
-    .payment-row input,
-    .footer input {
-        border: none;
-        background: transparent;
+    input::placeholder {
+        color: transparent;
+    }
+
+    .line {
+        margin: 12px 0;
+    }
+
+    .pembayaran {
+        margin-top: 20px;
+    }
+
+    .pembayaran .payment-row {
+        grid-template-columns: 120px 15px 220px;
     }
 
     .footer {
+        margin-top: 15px;
+    }
+
+    .footer-atas {
+        gap: 15px;
+    }
+
+    .footer-atas .footer-hormat {
+        font-size: 9px !important;
+    }
+
+    .footer .ttd-logo {
+        width: 200px;
+        height: 125px;
+    }
+
+    .footer .footer-nama {
+        width: 200px;
+        font-size: 9px !important;
+        margin-top: -25px;
+    }
+
+    .total-area,
+    .footer,
+    .pembayaran,
+    tr {
         break-inside: avoid;
+    }
+
+    th {
+        background: #ed812b !important;
+        color: white !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .line,
+    .grand-total,
+    .logo-ska,
+    .ttd-logo {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 }
