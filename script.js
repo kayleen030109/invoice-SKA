@@ -21,9 +21,7 @@ function tambahBaris() {
             <input type="text" placeholder="Nama barang">
         </td>
 
-        <td>
-            <input type="text" placeholder="Spesifikasi">
-        </td>
+        
 
         <td>
             <input
