@@ -300,7 +300,7 @@ input:not([readonly]):focus {
 
 /* TANDA TANGAN */
 .footer {
-    width: 320px;
+    width: 280px;
     margin-top: 50px;
     margin-left: auto;
     display: flex;
@@ -319,18 +319,20 @@ input:not([readonly]):focus {
 
 .footer input:first-child {
     text-align: right;
+    margin-bottom: 0;
 }
 
 .footer input:last-child {
-    color: #black;
+    color: #ed812b;
     font-weight: bold;
     text-align: right;
+    margin-top: -12px;
 }
 
 .ttd-logo {
     display: block;
-    width: 250px;
-        height: 160px;
+    width: 280px;
+    height: 175px;
     object-fit: contain;
     object-position: right center;
     margin: 0;
@@ -390,12 +392,12 @@ input:not([readonly]):focus {
     }
 
     .footer {
-        width: 270px;
+        width: 240px;
     }
 
     .ttd-logo {
-        width: 270px;
-        height: 180px;
+        width: 240px;
+        height: 155px;
     }
 }
 
@@ -458,12 +460,12 @@ input:not([readonly]):focus {
     }
 
     .footer {
-        width: 320px;
+        width: 280px;
         break-inside: avoid;
     }
 
     .ttd-logo {
-        width: 320px;
-        height: 210px;
+        width: 280px;
+        height: 175px;
     }
 }
