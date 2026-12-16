@@ -1,699 +1,129 @@
 
-/* =========================
-   PENGATURAN DASAR
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f2f3f5;
-    color: #333;
-    width: 100%;
-}
-
-.container {
-    width: 100%;
-    max-width: 1150px;
-    margin: 30px auto;
-    padding: 15px;
-}
-
-/* =========================
-   TOOLBAR
-========================= */
-
-.toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.toolbar h2 {
-    color: #ed812b;
-}
-
-button {
-    background: #ed812b;
-    color: white;
-    border: none;
-    padding: 11px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-left: 5px;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #d96e1d;
-}
-
-/* =========================
-   KERTAS INVOICE
-========================= */
-
-.invoice {
-    background: white;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 3px 15px #00000010;
-    width: 100%;
-}
-
-/* =========================
-   HEADER DAN LOGO
-========================= */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.logo-ska {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-}
-
-.header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-}
-
-.header-text input:first-child {
-    width: 400px;
-    max-width: 100%;
-    font-size: 27px;
-    font-weight: bold;
-    color: #ed812b;
-}
-
-.subtitle-input {
-    display: block;
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    width: 200px;
-}
-
-.line {
-    height: 4px;
-    background: #ed812b;
-    margin: 25px 0;
-}
-
-/* =========================
-   INFORMASI INVOICE
-========================= */
-
-.informasi {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 30px;
-}
-
-.penerima {
-    flex: 1;
-    min-width: 0;
-}
-
-.info-kanan {
-    display: flex;
-    gap: 15px;
-}
-
-.info-kanan div {
-    width: 160px;
-}
-
-label {
-    display: block;
-    color: #777;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-input {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    max-width: 100%;
-}
-
-.informasi input {
-    width: 100%;
-    padding: 9px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
-
-/* =========================
-   TABEL BARANG
-========================= */
-
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 700px;
-}
-
-th {
-    background: #ed812b;
-    color: white;
-    padding: 12px 7px;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-td {
-    border-bottom: 1px solid #ddd;
-    padding: 7px 4px;
-    text-align: center;
-}
-
-td input {
-    width: 100%;
-    min-width: 0;
-    padding: 8px 4px;
-    border: 1px solid #eee;
-    border-radius: 3px;
-    text-align: center;
-}
-
-td .nama-input,
-td .spesifikasi-input {
-    text-align: left;
-}
-
-td .harga-input {
-    text-align: right;
-}
-
-/* =========================
-   GRAND TOTAL
-========================= */
-
-.total-area {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-}
-
-.grand-total {
-    display: flex;
-    align-items: center;
-    width: 320px;
-    max-width: 100%;
-    background: #fff3e8;
-    border-right: 5px solid #ed812b;
-    padding: 15px;
-    gap: 8px;
-}
-
-.grand-total input {
-    border: 1px solid #ddd;
-    background: transparent;
-    font-weight: bold;
-    padding: 7px;
-    min-width: 0;
-}
-
-.grand-total input:first-child {
-    width: 42%;
-}
-
-.grand-total input:last-child {
-    width: 58%;
-    color: #ed812b;
-    text-align: right;
-    font-size: 17px;
-}
-
-/* =========================
-   PEMBAYARAN
-========================= */
-
-.pembayaran {
-    margin-top: 50px;
-    line-height: 2;
-    font-size: 13px;
-}
-
-.payment-title {
-    display: block;
-    color: #ed812b;
-    font-size: 18px;
-    font-weight: bold;
-    width: 100%;
-}
-
-.transfer-input {
-    display: block;
-    width: 100%;
-    font-weight: bold;
-    margin: 8px 0;
-}
-
-/* TITIK DUA SEJAJAR */
-
-.pembayaran .payment-row {
-    display: grid;
-    grid-template-columns: 120px 15px 220px;
-    align-items: center;
-    width: 100%;
-    line-height: 2;
-}
-
-.pembayaran .payment-row span:nth-child(2) {
-    text-align: center;
-}
-
-.pembayaran .payment-row .payment-input {
-    width: 100%;
-    min-width: 0;
-    border: none;
-    background: transparent;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    padding: 5px;
-}
-
-.pembayaran input,
-.footer input,
-.header input {
-    border: 1px solid transparent;
-    background: transparent;
-    padding: 5px;
-}
-
-/* =========================
-   INPUT TERKUNCI
-========================= */
-
-input[readonly] {
-    cursor: default;
-    outline: none;
-    user-select: text;
-}
-
-input:not([readonly]):focus {
-    border-color: #ed812b;
-    outline: none;
-}
-
-/* =========================
-   TANDA TANGAN
-========================= */
-
-.footer {
-    margin-top: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-}
-
-/* HORMAT KAMI DAN LOGO SEJAJAR */
-
-.footer-atas {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 15px;
-}
-
-.footer-atas .footer-hormat {
-    width: auto;
-    font-size: 13px;
-    text-align: right;
-    white-space: nowrap;
-    border: none;
-    background: transparent;
-}
-
-/* LOGO TANDA TANGAN */
-
-.footer .ttd-logo {
-    display: block;
-    width: 220px;
-    height: 140px;
-    object-fit: contain;
-    margin: 0;
-}
-
-/* NAMA PERUSAHAAN DI BAWAH LOGO */
-
-.footer .footer-nama {
-    width: 220px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    border: none;
-    background: transparent;
-    margin-top: -25px;
-}
-
-/* =========================
-   TOMBOL HAPUS
-========================= */
-
-.hapus {
-    background: #ed812b;
-    padding: 7px;
-    font-size: 11px;
-}
-
-/* =========================
-   RESPONSIVE TABLET
-========================= */
-
-@media screen and (max-width: 768px) {
-
-    .container {
-        margin: 15px auto;
-        padding: 10px;
-    }
-
-    .invoice {
-        padding: 25px 18px;
-    }
-
-    .header-text input:first-child {
-        font-size: 22px;
-        width: 100%;
-    }
-
-    .informasi {
-        gap: 15px;
-    }
-
-    .info-kanan div {
-        width: 130px;
-    }
-
-    .logo-ska {
-        width: 75px;
-        height: 75px;
-    }
-}
-
-/* =========================
-   RESPONSIVE HP
-========================= */
-
-@media screen and (max-width: 480px) {
-
-    body {
-        background: white;
-    }
-
-    .container {
-        margin: 0 auto;
-        padding: 10px;
-    }
-
-    .toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .toolbar h2 {
-        font-size: 20px;
-    }
-
-    .toolbar button {
-        margin: 3px 0;
-    }
-
-    .invoice {
-        padding: 18px 12px;
-        border-radius: 5px;
-        box-shadow: none;
-    }
-
-    .header-left {
-        gap: 10px;
-    }
-
-    .logo-ska {
-        width: 60px;
-        height: 60px;
-    }
-
-    .header-text {
-        flex: 1;
-    }
-
-    .header-text input:first-child {
-        font-size: 17px;
-        width: 100%;
-    }
-
-    .subtitle-input {
-        font-size: 14px;
-        letter-spacing: 3px;
-    }
-
-    .line {
-        margin: 18px 0;
-    }
-
-    .informasi {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .info-kanan {
-        display: flex;
-        width: 100%;
-        gap: 10px;
-    }
-
-    .info-kanan div {
-        width: 50%;
-        min-width: 0;
-    }
-
-    .informasi input {
-        font-size: 12px;
-    }
-
-    .table-wrapper {
-        margin-top: 15px;
-    }
-
-    table {
-        min-width: 650px;
-    }
-
-    th,
-    td {
-        font-size: 11px;
-    }
-
-    .total-area {
-        justify-content: stretch;
-    }
-
-    .grand-total {
-        width: 100%;
-        padding: 12px 8px;
-    }
-
-    .grand-total input:last-child {
-        font-size: 15px;
-    }
-
-    .pembayaran {
-        margin-top: 35px;
-        font-size: 12px;
-    }
-
-    .payment-title {
-        font-size: 17px;
-    }
-
-    .pembayaran .payment-row {
-        grid-template-columns: 105px 15px minmax(0, 1fr);
-    }
-
-    .pembayaran .payment-row .payment-input {
-        font-size: 12px;
-    }
-
-    /* TANDA TANGAN HP */
-
-    .footer {
-        margin-top: 30px;
-    }
-
-    .footer-atas {
-        gap: 8px;
-    }
-
-    .footer-atas .footer-hormat {
-        font-size: 11px;
-    }
-
-    .footer .ttd-logo {
-        width: 170px;
-        height: 110px;
-    }
-
-    .footer .footer-nama {
-        width: 170px;
-        font-size: 11px;
-        margin-top: -20px;
-    }
-}
-
-/* =========================
-   CETAK / SIMPAN PDF - A4
-========================= */
-
-@media print {
-
-    @page {
-        size: A4 portrait;
-        margin: 8mm;
-    }
-
-    html,
-    body {
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        background: white;
-    }
-
-    .container {
-        width: 100%;
-        max-width: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .invoice {
-        width: 100%;
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-        border-radius: 0;
-    }
-
-    .toolbar,
-    .aksi,
-    .hapus {
-        display: none !important;
-    }
-
-    .table-wrapper {
-        overflow: visible;
-    }
-
-    table {
-        width: 100%;
-        min-width: 0;
-        table-layout: fixed;
-        border-collapse: collapse;
-    }
-
-    th,
-    td {
-        padding: 5px 3px;
-        font-size: 9px;
-    }
-
-    input {
-        font-size: 9px !important;
-        border: none !important;
-        outline: none !important;
-        background: transparent !important;
-        color: black;
-        appearance: none;
-        -webkit-appearance: none;
-    }
-
-    input::placeholder {
-        color: transparent;
-    }
-
-    .line {
-        margin: 12px 0;
-    }
-
-    .pembayaran {
-        margin-top: 20px;
-    }
-
-    .pembayaran .payment-row {
-        grid-template-columns: 120px 15px 220px;
-    }
-
-    .footer {
-        margin-top: 15px;
-    }
-
-    .footer-atas {
-        gap: 15px;
-    }
-
-    .footer-atas .footer-hormat {
-        font-size: 9px !important;
-    }
-
-    .footer .ttd-logo {
-        width: 200px;
-        height: 125px;
-    }
-
-    .footer .footer-nama {
-        width: 200px;
-        font-size: 9px !important;
-        margin-top: -25px;
-    }
-
-    .total-area,
-    .footer,
-    .pembayaran,
-    tr {
-        break-inside: avoid;
-    }
-
-    th {
-        background: #ed812b !important;
-        color: white !important;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-    }
-
-    .line,
-    .grand-total,
-    .logo-ska,
-    .ttd-logo {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-    }
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - Surya Karya Agung</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="invoice">
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="logo.png" alt="Logo SKA" class="logo">
+
+        <div class="company">
+            <h1 contenteditable="true">SURYA KARYA AGUNG</h1>
+            <p contenteditable="true">INVOICE</p>
+        </div>
+    </header>
+
+    <!-- INFORMASI INVOICE -->
+    <section class="invoice-info">
+        <div class="info-left">
+            <label>Nama Penerima</label>
+            <input type="text" placeholder="Masukkan nama penerima">
+
+            <label>No. Faktur</label>
+            <input type="text" placeholder="Masukkan nomor faktur">
+        </div>
+
+        <div class="info-right">
+            <label>Tanggal</label>
+            <input type="date">
+        </div>
+    </section>
+
+    <!-- TABEL BARANG -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Barang</th>
+                    <th>Spesifikasi</th>
+                    <th>Qty</th>
+                    <th>Harga Satuan</th>
+                    <th>Total</th>
+                    <th class="no-print">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabelBarang"></tbody>
+        </table>
+    </div>
+
+    <div class="table-actions no-print">
+        <button type="button" onclick="tambahBaris()">
+            + Tambah Barang
+        </button>
+    </div>
+
+    <!-- PEMBAYARAN DAN TOTAL -->
+    <section class="bottom-section">
+
+        <div class="payment">
+            <h3>Pembayaran</h3>
+
+            <div class="payment-row">
+                <span>Bank</span>
+                <span>:</span>
+                <input type="text" value="BCA">
+            </div>
+
+            <div class="payment-row">
+                <span>No. Rekening</span>
+                <span>:</span>
+                <input type="text" value="7580570814">
+            </div>
+
+            <div class="payment-row">
+                <span>Atas Nama</span>
+                <span>:</span>
+                <input type="text" value="CIT SIUNG">
+            </div>
+        </div>
+
+        <div class="grand-total">
+            <span>TOTAL HARGA</span>
+            <strong id="grandTotal">Rp0</strong>
+        </div>
+
+    </section>
+
+    <!-- TANDA TANGAN -->
+    <footer class="footer">
+        <input
+            type="text"
+            class="footer-hormat"
+            value="Hormat Kami,"
+        >
+
+        <img
+            src="logo2.jpeg"
+            alt="Tanda Tangan SKA"
+            class="ttd-logo"
+        >
+
+        <input
+            type="text"
+            class="footer-nama"
+            value="SURYA KARYA AGUNG"
+        >
+    </footer>
+
+    <!-- TOMBOL CETAK -->
+    <div class="print-actions no-print">
+        <button type="button" onclick="window.print()">
+            Cetak Invoice
+        </button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
